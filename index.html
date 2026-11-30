@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="元素宇宙 Elementa：可登录、可搜索、可筛选的交互式元素周期表。点击任意元素，探索它的物理性质、化学性质、常见化合物与现实应用。">
+  <meta name="theme-color" content="#070b14">
+  <title>元素宇宙 Elementa · 交互式元素周期表</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-noise" aria-hidden="true"></div>
+
+  <!-- ============ 登录页 ============ -->
+  <section id="authView" class="auth-view">
+    <div class="auth-aurora" aria-hidden="true">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="orb orb-c"></span>
+      <span class="auth-grid-lines"></span>
+    </div>
+
+    <header class="auth-top">
+      <a class="brand" href="#" aria-label="元素宇宙首页">
+        <span class="brand-mark" aria-hidden="true">
+          <i class="ring ring-1"></i><i class="ring ring-2"></i><i class="ring ring-3"></i>
+          <i class="nucleus"></i>
+        </span>
+        <span class="brand-word">
+          <strong>元素宇宙</strong>
+          <small>ELEMENTA</small>
+        </span>
+      </a>
+      <span class="auth-top-note">CHEMISTRY · 118 ELEMENTS · EST. 2026</span>
+    </header>
+
+    <main class="auth-grid">
+      <section class="auth-intro">
+        <div class="eyebrow reveal"><span class="live-dot"></span> INTERACTIVE PERIODIC TABLE</div>
+        <h1 class="auth-title reveal">每一种元素，<br><em>都有它的故事。</em></h1>
+        <p class="auth-lede reveal">
+          从氢到鿫，118 种元素构成了我们所在的宇宙。登录后点击周期表中的任意元素，
+          查看它的物理性质、化学反应、常见化合物与现实应用。
+        </p>
+
+        <div class="feature-list reveal">
+          <div class="feature-item">
+            <span class="feature-icon">◈</span>
+            <div><strong>物性档案</strong><small>熔点、沸点、密度、电负性</small></div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">⌬</span>
+            <div><strong>化学性质</strong><small>氧化态、典型反应、安全提示</small></div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">⬡</span>
+            <div><strong>化合物库</strong><small>常见化合物与一句话说明</small></div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">✦</span>
+            <div><strong>现实应用</strong><small>材料、能源、医药与生活</small></div>
+          </div>
+        </div>
+
+        <div class="mini-table-wrap reveal" aria-hidden="true">
+          <div class="mini-table-head"><span>QUICK PREVIEW</span><span>118 / 118</span></div>
+          <div id="miniTable" class="mini-table"></div>
+        </div>
+
+        <div class="auth-stats reveal">
+          <div><strong>118</strong><span>种元素</span></div>
+          <div><strong>7</strong><span>个周期</span></div>
+          <div><strong>412</strong><span>张化合物卡片</span></div>
+          <div><strong>1</strong><span>次点击开始</span></div>
+        </div>
+      </section>
+
+      <section class="auth-panel reveal">
+        <div class="auth-card">
+          <div class="auth-card-glow" aria-hidden="true"></div>
+          <div class="auth-head">
+            <span class="auth-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>
+                <circle cx="12" cy="12" r="4.2"/>
+              </svg>
+            </span>
+            <div>
+              <h2 id="authTitle">欢迎回来</h2>
+              <p id="authSubtitle">登录后进入你的元素实验室</p>
+            </div>
+          </div>
+
+          <form id="loginForm" class="auth-form" novalidate>
+            <label class="field">
+              <span class="field-label">用户名</span>
+              <span class="input-wrap">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.8 20c.7-4 3.6-6.2 7.2-6.2S18.5 16 19.2 20"/></svg>
+                <input id="loginUser" name="username" type="text" autocomplete="username" placeholder="输入用户名" maxlength="24" required>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">密码</span>
+              <span class="input-wrap">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.8a4 4 0 0 1 8 0V10"/></svg>
+                <input id="loginPass" name="password" type="password" autocomplete="current-password" placeholder="输入密码" maxlength="64" required>
+                <button class="eye-btn" type="button" data-toggle-password="loginPass" aria-label="显示密码">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+                </button>
+              </span>
+            </label>
+            <div class="form-row">
+              <label class="check"><input id="rememberMe" type="checkbox" checked><span>记住我</span></label>
+              <button type="button" class="link-btn" id="fillDemo">填入演示账号</button>
+            </div>
+            <p class="form-error" id="loginError" role="alert"></p>
+            <button class="btn btn-primary btn-block" type="submit">
+              <span>进入周期表</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+
+          <form id="registerForm" class="auth-form" hidden novalidate>
+            <label class="field">
+              <span class="field-label">昵称</span>
+              <span class="input-wrap">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.8 20c.7-4 3.6-6.2 7.2-6.2S18.5 16 19.2 20"/></svg>
+                <input id="regName" type="text" autocomplete="nickname" placeholder="例如：门捷列夫" maxlength="18">
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">用户名</span>
+              <span class="input-wrap">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6.5 12 12l8-5.5"/><rect x="4" y="5" width="16" height="14" rx="2.5"/></svg>
+                <input id="regUser" type="text" autocomplete="username" placeholder="2–20 位字符" maxlength="20">
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">密码</span>
+              <span class="input-wrap">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.8a4 4 0 0 1 8 0V10"/></svg>
+                <input id="regPass" type="password" autocomplete="new-password" placeholder="至少 6 位" maxlength="64">
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">确认密码</span>
+              <span class="input-wrap">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                <input id="regPass2" type="password" autocomplete="new-password" placeholder="再次输入密码" maxlength="64">
+              </span>
+            </label>
+            <p class="form-error" id="registerError" role="alert"></p>
+            <button class="btn btn-primary btn-block" type="submit">
+              <span>创建账号并进入</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+
+          <div class="auth-or"><span>或</span></div>
+          <button class="btn btn-ghost btn-block" id="demoButton" type="button">
+            <span class="demo-spark">✦</span>
+            <span>一键体验演示账号</span>
+          </button>
+          <div class="demo-hint">
+            <span>演示账号</span>
+            <code>demo</code><span class="slash">/</span><code>Chem2026</code>
+          </div>
+
+          <p class="auth-switch">
+            <span id="switchLabel">还没有账号？</span>
+            <button type="button" class="link-btn" id="switchMode">创建本地账号</button>
+          </p>
+          <p class="auth-legal">纯前端演示站点 · 账号信息仅保存在本机浏览器</p>
+        </div>
+
+        <figure class="quote-card">
+          <blockquote>“元素周期表不是一堆事实的堆积，而是一张关于秩序的地图。”</blockquote>
+          <figcaption>— 改编自门捷列夫</figcaption>
+        </figure>
+      </section>
+    </main>
+
+    <footer class="auth-footer">
+      <span>© 2026 元素宇宙 Elementa</span>
+      <span class="dot-sep"></span>
+      <span>基础物性数据：PubChem Periodic Table</span>
+    </footer>
+  </section>
+
+  <!-- ============ 主应用 ============ -->
+  <section id="appView" class="app-view" hidden>
+    <header class="topbar">
+      <a class="brand brand-small" href="#" aria-label="元素宇宙">
+        <span class="brand-mark" aria-hidden="true">
+          <i class="ring ring-1"></i><i class="ring ring-2"></i><i class="ring ring-3"></i>
+          <i class="nucleus"></i>
+        </span>
+        <span class="brand-word">
+          <strong>元素宇宙</strong>
+          <small>ELEMENTA</small>
+        </span>
+      </a>
+
+      <nav class="top-nav" aria-label="主导航">
+        <a href="#table" class="active">元素周期表</a>
+      </nav>
+
+      <div class="top-actions">
+        <button class="icon-text-btn" id="randomButton" type="button" title="随机打开一个元素">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h3.2c1.6 0 3.1.8 4 2.1l3.6 5.8c.9 1.3 2.4 2.1 4 2.1H21M3 17h3.2c1.6 0 3.1-.8 4-2.1l.5-.8M14.3 9.2l.5-.9c.9-1.3 2.4-2.1 4-2.1H21M18 3l3 3-3 3M18 15l3 3-3 3"/></svg>
+          <span>随机探索</span>
+        </button>
+        <span class="top-divider" aria-hidden="true"></span>
+        <div class="user-chip" title="当前用户">
+          <span class="avatar" id="userAvatar">D</span>
+          <span class="user-meta"><strong id="userName">demo</strong><small>探索者</small></span>
+        </div>
+        <button class="icon-btn" id="logoutButton" type="button" title="退出登录" aria-label="退出登录">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M14 8l4 4-4 4M18 12H9"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main" id="table">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> THE PERIODIC TABLE · 2026</div>
+          <h1>元素周期表<span class="hero-count">118</span></h1>
+          <p>点击任意元素，展开一份属于它的化学档案。你也可以搜索名称、符号或原子序数。</p>
+        </div>
+        <div class="hero-tools">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m16 16 4 4"/></svg>
+            <input id="searchInput" type="search" placeholder="搜索元素：铁 / Fe / 26" autocomplete="off" aria-label="搜索元素">
+            <kbd>/</kbd>
+            <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>×</button>
+          </div>
+          <button class="btn btn-primary" id="todayButton" type="button">
+            <span class="btn-star">✦</span><span>今日元素</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="control-bar" aria-label="筛选与着色">
+        <div class="chip-row" id="categoryChips"></div>
+        <div class="control-right">
+          <div class="segmented" id="colorModes" role="group" aria-label="着色模式">
+            <button type="button" data-mode="category" class="active">按分类</button>
+            <button type="button" data-mode="state">按状态</button>
+            <button type="button" data-mode="eneg">按电负性</button>
+          </div>
+          <button class="btn btn-quiet btn-fav" id="favoritesButton" type="button">
+            <span class="fav-star">☆</span><span>我的收藏</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="table-status">
+        <span id="resultCount" aria-live="polite">显示全部 118 种元素</span>
+        <span class="status-filter" id="activeFilter"></span>
+        <button class="link-btn" id="clearFilters" type="button" hidden>清除筛选</button>
+      </div>
+
+      <section class="table-shell" aria-label="元素周期表">
+        <div class="table-scroll">
+          <div id="periodicTable" class="periodic-table" role="group" aria-label="元素周期表，点击元素查看详情"></div>
+        </div>
+        <div class="table-hint">
+          <span><kbd>←</kbd><kbd>→</kbd> 在元素详情中切换</span>
+          <span><kbd>Esc</kbd> 关闭详情</span>
+          <span class="scroll-hint">横向滚动查看完整周期表 →</span>
+        </div>
+      </section>
+
+      <section class="legend-panel" aria-label="图例">
+        <div class="legend-head">
+          <span>图例 / LEGEND</span>
+          <span id="legendHint">按元素分类着色</span>
+        </div>
+        <div class="legend" id="legend"></div>
+      </section>
+
+      <footer class="app-footer">
+        <p><strong>元素宇宙 Elementa</strong> · 交互式化学学习实验</p>
+        <p>基础物性数据参考 <a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/" target="_blank" rel="noopener">PubChem Periodic Table</a>；超重元素化合物为理论预测，已单独标注。</p>
+      </footer>
+    </main>
+  </section>
+
+  <!-- ============ 元素详情 ============ -->
+  <div id="detailModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <article class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="detail-hero" id="detailHero">
+        <div class="detail-hero-main">
+          <div class="detail-symbol-wrap">
+            <span class="detail-z" id="detailZ">26</span>
+            <span class="detail-symbol" id="detailSymbol">Fe</span>
+          </div>
+          <div class="detail-identity">
+            <div class="detail-cat" id="detailCategory">过渡金属</div>
+            <h2 id="detailTitle">铁</h2>
+            <p><span id="detailEn">Iron</span><span class="identity-dot">·</span><span id="detailPhase">固态</span><span class="identity-dot">·</span><span id="detailMass">55.845</span></p>
+          </div>
+        </div>
+        <div class="detail-hero-side">
+          <button class="btn btn-fav-detail" id="favoriteButton" type="button"><span>☆</span><span>收藏</span></button>
+          <button class="modal-close" id="closeModal" type="button" aria-label="关闭详情">×</button>
+        </div>
+        <div class="detail-watermark" id="detailWatermark" aria-hidden="true">Fe</div>
+      </div>
+
+      <div class="detail-tabs" role="tablist" aria-label="元素详情分类">
+        <button type="button" class="active" data-tab="overview" role="tab" aria-selected="true">概览</button>
+        <button type="button" data-tab="physical" role="tab" aria-selected="false">物理性质</button>
+        <button type="button" data-tab="chemical" role="tab" aria-selected="false">化学性质</button>
+        <button type="button" data-tab="compounds" role="tab" aria-selected="false">化合物 <span class="tab-count" id="compoundCount">0</span></button>
+        <button type="button" data-tab="uses" role="tab" aria-selected="false">应用与安全</button>
+      </div>
+
+      <div class="detail-scroll" id="detailScroll">
+        <section class="tab-panel active" data-panel="overview" role="tabpanel">
+          <div class="overview-grid">
+            <div class="overview-copy">
+              <p class="detail-summary" id="detailSummary"></p>
+              <div class="quick-facts" id="quickFacts"></div>
+              <div class="fact-box">
+                <span class="fact-label">✦ 你知道吗</span>
+                <p id="detailFact"></p>
+              </div>
+              <div class="mini-stat-grid" id="miniStats"></div>
+            </div>
+            <div class="atom-panel">
+              <div class="atom-panel-head"><span>原子结构模型</span><span id="shellFormula">K2 L8 M14 N2</span></div>
+              <div class="atom-stage" id="atomStage"></div>
+              <div class="atom-caption">
+                <span id="configText"></span>
+                <small>示意图按电子层分布绘制，未表示轨道形状</small>
+              </div>
+            </div>
+          </div>
+          <div class="overview-strip" id="overviewStrip"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="physical" role="tabpanel" hidden>
+          <div class="section-head">
+            <div><span class="section-kicker">PHYSICAL PROPERTIES</span><h3>物理性质</h3></div>
+            <p>标准状况下测定或推算；气体密度已换算为 g/L。</p>
+          </div>
+          <div class="data-grid" id="physicalGrid"></div>
+          <div class="content-columns">
+            <div class="info-card">
+              <h4>关键物性</h4>
+              <ul class="bullet-list" id="physicalBullets"></ul>
+            </div>
+            <div class="info-card accent-card">
+              <h4>读表提示</h4>
+              <p>熔点、沸点由开尔文换算为摄氏度；括号中的相对原子质量表示该元素没有稳定同位素，采用常见同位素的质量数。</p>
+              <p class="muted">电负性采用 Pauling 标度。原子半径与第一电离能来自 PubChem 周期表数据。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="chemical" role="tabpanel" hidden>
+          <div class="section-head">
+            <div><span class="section-kicker">CHEMICAL BEHAVIOUR</span><h3>化学性质</h3></div>
+            <p>从电子排布出发，理解元素为什么这样反应。</p>
+          </div>
+          <div class="oxidation-panel">
+            <div class="oxidation-head"><span>常见氧化态</span><small>OXIDATION STATES</small></div>
+            <div class="oxidation-chips" id="oxidationChips"></div>
+            <p id="oxidationNote"></p>
+          </div>
+          <div class="content-columns">
+            <div class="info-card">
+              <h4>反应与化学行为</h4>
+              <ul class="bullet-list chemistry-list" id="chemicalBullets"></ul>
+            </div>
+            <div class="info-card">
+              <h4>化学速览</h4>
+              <div class="chemistry-meta" id="chemistryMeta"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="compounds" role="tabpanel" hidden>
+          <div class="section-head">
+            <div><span class="section-kicker">COMPOUND LIBRARY</span><h3>相关化合物</h3></div>
+            <p id="compoundIntro">从常见氧化物、卤化物到功能材料。</p>
+          </div>
+          <div class="compound-grid" id="compoundGrid"></div>
+          <div class="compound-note">
+            <span>i</span>
+            <p>“理论预测”表示该化合物尚未获得宏观量级的实验样品，仅依据周期律、相对论计算或单原子实验推断。放射性元素的化合物需在专门设施中操作。</p>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="uses" role="tabpanel" hidden>
+          <div class="section-head">
+            <div><span class="section-kicker">APPLICATIONS &amp; SAFETY</span><h3>应用与安全</h3></div>
+            <p>从实验室到工业、医疗与日常生活。</p>
+          </div>
+          <div class="uses-grid">
+            <div class="info-card">
+              <h4>现实应用</h4>
+              <div class="use-list" id="useList"></div>
+            </div>
+            <div class="info-card safety-card">
+              <span class="safety-icon">!</span>
+              <h4>安全提示</h4>
+              <p id="safetyText"></p>
+              <div class="safety-meta" id="safetyMeta"></div>
+            </div>
+          </div>
+          <div class="source-note">
+            <span>参考</span>
+            <p>PubChem Periodic Table；IUPAC 元素命名与分类；常见无机化学教材。数据用于教学演示，实验操作请以最新安全数据表（SDS）和专业指导为准。</p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="detail-footer">
+        <button class="btn btn-quiet" id="prevElement" type="button">← 上一个元素</button>
+        <span id="detailIndex">26 / 118</span>
+        <button class="btn btn-quiet" id="nextElement" type="button">下一个元素 →</button>
+      </footer>
+    </article>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+
+
+
